@@ -1,18 +1,29 @@
 public class PengunjungCafe17 {
-    static void daftarPengunjung(String... namaPengunjung) {
-        // 2a: for-each
+    static void daftarPengunjung(int nomormeja, String... namaPengunjung) {
+        System.out.println("Meja nomor " + nomormeja);
         System.out.println("Daftar Nama Pengunjung: ");
         for (String nama : namaPengunjung) {
             System.out.println("- " + nama);
         }
     }
 
-    public static void main(String[] args) {
-        daftarPengunjung("Andi");
-        daftarPengunjung("Doni", "Eti", "Fahmi", "Galih");
+    static int hitungTotalBelanja(int... harga) {
+        int total = 0;
+        for (int h : harga) {
+            total += h;
+        }
+        return total;
+    }
 
-        // 2b: mengirim array
-        String[] tamu = {"Ali", "Budi", "Citra"};
-        daftarPengunjung(tamu);
+    public static void main(String[] args) {
+        daftarPengunjung(5, "Ali", "Budi", "Citra");
+
+        int total1 = hitungTotalBelanja(15000);
+        int total3 = hitungTotalBelanja(15000, 20000, 20000);
+        int total5 = hitungTotalBelanja(15000, 20000, 22000, 12000, 10000);
+
+        System.out.println("\nTotal 1 item    : Rp. " + total1);
+        System.out.println("Total 3 item    : Rp. " + total3);
+        System.out.println("Total 5 item    : Rp. " + total5);
     }
 }
